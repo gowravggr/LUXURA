@@ -221,6 +221,45 @@ body {
   color: var(--dark);
 }
 
+.product-desc {
+  font-size: 0.8rem;
+  color: var(--gray);
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.product-options {
+  margin-bottom: 0.75rem;
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.option-row:last-child {
+  margin-bottom: 0;
+}
+
+.option-label {
+  font-size: 0.8rem;
+  color: var(--gray);
+  min-width: 70px;
+}
+
+.product-colour,
+.product-size {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--gray-light);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  background: var(--white);
+}
+
 .product-price {
   font-size: 1.1rem;
   font-weight: 600;

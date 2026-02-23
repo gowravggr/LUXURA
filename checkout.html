@@ -44,6 +44,7 @@
     .order-item-name { font-weight: 500; margin-bottom: 0.25rem; }
     .order-item-price { font-size: 0.9rem; color: #666; }
     .order-item-qty { font-size: 0.85rem; color: #888; }
+.order-item-opts { font-weight: 400; color: #666; font-size: 0.85em; }
   </style>
 </head>
 <body>
@@ -237,11 +238,12 @@
         const imgHtml = item.image
           ? `<img src="${item.image}" alt="${item.name}">`
           : '📦';
+        const opts = [item.colour, item.size].filter(Boolean).join(' · ');
         return `
           <div class="order-item">
             <div class="order-item-img">${imgHtml}</div>
             <div class="order-item-details">
-              <div class="order-item-name">${item.name}</div>
+              <div class="order-item-name">${item.name}${opts ? ` <span class="order-item-opts">(${opts})</span>` : ''}</div>
               <div class="order-item-price">₹${item.price.toLocaleString()} × ${item.qty}</div>
               <div class="order-item-qty">₹${total.toLocaleString()}</div>
             </div>

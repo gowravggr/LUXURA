@@ -20,13 +20,14 @@ function updateCartBadge() {
   }
 }
 
-function addToCart(id, name, price, image) {
+function addToCart(id, name, price, image, colour, size) {
   const cart = getCart();
-  const existing = cart.find(i => i.id === id);
+  const key = `${id}-${colour || ''}-${size || ''}`;
+  const existing = cart.find(i => `${i.id}-${i.colour || ''}-${i.size || ''}` === key);
   if (existing) {
     existing.qty += 1;
   } else {
-    cart.push({ id, name, price, qty: 1, image });
+    cart.push({ id, name, price, qty: 1, image, colour, size });
   }
   saveCart(cart);
 }
@@ -43,7 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = card.dataset.name;
       const price = parseInt(card.dataset.price, 10);
       const image = card.dataset.image || '';
-      addToCart(id, name, price, image);
+      const colour = card.querySelector('.product-colour')?.value || '';
+      const size = card.querySelector('.product-size')?.value || '';
+      addToCart(id, name, price, image, colour, size);
       btn.textContent = 'Added ✓';
       btn.style.background = '#22c55e';
       setTimeout(() => {
